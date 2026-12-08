@@ -224,13 +224,12 @@ function heDate(k){ var p = k.split("-"); return +p[2] + "." + +p[1]; }
 /* ---------- data loading (JSONP: works with Apps Script without CORS issues) ---------- */
 function load(pw, cb){
   if (DEMO){ setTimeout(function(){ cb(null, window.AVODA_DEMO); }, 50); return; }
-  var name = "avcb" + Date.now(), s = document.createElement("script"), done = false;
-  var timer = setTimeout(function(){ finish("timeout"); }, 25000);
-  function finish(err, data){ if (done) return; done = true; clearTimeout(timer); try { delete window[name]; } catch(e){ window[name] = undefined; } s.remove(); cb(err, data); }
-  window[name] = function(d){ finish(d && d.error ? d.error : null, d); };
-  s.onerror = function(){ finish("network"); };
-  s.src = ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "key=" + encodeURIComponent(pw) + "&days=" + state.days + "&callback=" + name;
-  document.body.appendChild(s);
+  // credentials:"omit" — so a browser signed in to several Google accounts still gets the public web app
+  var url = ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "key=" + encodeURIComponent(pw) + "&days=" + state.days;
+  var done = false, timer = setTimeout(function(){ if (!done){ done = true; cb("timeout"); } }, 30000);
+  fetch(url, { credentials: "omit", cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){
+    if (done) return; done = true; clearTimeout(timer); cb(d && d.error ? d.error : null, d);
+  }).catch(function(){ if (done) return; done = true; clearTimeout(timer); cb("network"); });
 }
 function pwGet(){ try { return localStorage.getItem(KEY) || ""; } catch(e){ return ""; } }
 function pwSet(v){ try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch(e){} }

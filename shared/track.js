@@ -44,10 +44,12 @@
     if (CFG.debug && window.console) console.log("[avoda-track]", d);
     if (!ENDPOINT) return;
     var body = JSON.stringify(d);
+    // credentials:"omit" so visitors signed in to several Google accounts are not redirected away
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain;charset=utf-8" }))) return;
+      fetch(ENDPOINT, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body });
+      return;
     } catch (e) {}
-    try { fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }); } catch (e) {}
+    try { if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain;charset=utf-8" })); } catch (e) {}
   }
   window.__avodaTrack = send;
 
