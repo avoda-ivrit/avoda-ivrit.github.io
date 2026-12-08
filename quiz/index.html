@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מי אמר? | בוא נראה עד כמה אתה מחובר לעבודה העברית</title>
+<meta name="description" content="משחק &quot;מי אמר?&quot; — אנחנו מביאים ציטוט על עבודה עברית, ואתה מזהה מי אמר אותו: בן-גוריון, ז'בוטינסקי, הרב קוק, ברנר ועוד.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מי אמר? בוא נראה עד כמה אתה מחובר לעבודה העברית">
+<meta property="og:description" content="משחק &quot;מי אמר?&quot; — אנחנו מביאים ציטוט על עבודה עברית, ואתה מזהה מי אמר אותו: בן-גוריון, ז'בוטינסקי, הרב קוק, ברנר ועוד.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2e2b52">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/heebo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="assets/logo.png" alt="מוקד עבודה עברית" width="510" height="227">
+</header>
+<main id="app">
+  <section id="intro" class="screen">
+    <p class="kicker">משחק "מי אמר?"</p>
+    <h1>בוא נראה עד כמה אתה מחובר לעבודה העברית</h1>
+    <div class="introHouse" data-house="10"></div>
+    <div class="card how">
+      <p>אנחנו מביאים ציטוט אמיתי על עבודה עברית — ואתם מזהים מי אמר אותו.</p>
+      <ul>
+        <li>10 שאלות בכל סבב</li>
+        <li>4 תשובות לכל שאלה</li>
+        <li>כל תשובה נכונה מוסיפה אבן לבית — 7 תשובות נכונות והבית שלם!</li>
+        <li>כל תשובה נכונה נוספת מוסיפה לחצר: גינה, עץ ונדנדה 🌷🌳</li>
+        <li>אחרי כל תשובה: מקור מלא, קישור ורקע קצר</li>
+      </ul>
+    </div>
+    <button id="startBtn" class="btn primary big" type="button">יאללה, מתחילים</button>
+    <p class="fine">כל הציטוטים מתוך מקורות שאפשר לבדוק — הקישור למקור מופיע אחרי כל שאלה.</p>
+  </section>
+
+  <section id="quiz" class="screen" hidden>
+    <div class="statusWrap">
+      <div class="statusTxt" aria-live="polite">
+        <span id="qCount">שאלה 1 מתוך 10</span>
+        <span id="score" class="score">אבנים בבית: 0/7</span>
+      </div>
+      <div id="miniHouse" class="miniHouse"></div>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+    <h2 class="ask">מי אמר את הציטוט?</h2>
+    <blockquote id="quote" class="quote"></blockquote>
+    <div id="answers" class="answers"></div>
+    <div id="reveal" class="card reveal" hidden>
+      <p id="verdict" class="verdict"></p>
+      <div id="scene" class="scene"><div id="sceneHouse" class="sceneHouse"></div><div id="fig" class="fig" hidden><div class="figIn"><img id="builder" class="b-full" alt=""><img id="builderE" class="b-empty" alt=""><i class="hand"></i></div></div><i id="stone" class="stone" hidden></i><i id="puff" class="puff" hidden></i></div><p id="sceneNote" class="sceneNote"></p>
+      <p id="attrib" class="attrib"></p>
+      <p id="srcLine" class="src"></p>
+      <a id="srcLink" class="srclink" target="_blank" rel="noopener">לקריאת המקור המלא ←</a>
+      <div class="bg"><strong>רקע:</strong> <span id="bgText"></span></div>
+      <button id="nextBtn" class="btn primary" type="button">לשאלה הבאה</button>
+    </div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <p class="kicker">סיימת סבב!</p>
+    <div id="endHouse" class="endHouse"></div>
+    <div id="crew" class="crew" aria-label="מי בנה איתך"></div>
+    <div class="final" dir="ltr"><span id="finalScore">0</span><span class="of">/<span id="finalTotal">10</span></span></div>
+    <p id="endMsg" class="endMsg"></p>
+    <p id="rating" class="rating"></p>
+    <div class="row">
+      <button id="moreBtn" class="btn primary" type="button">עוד 10 שאלות</button>
+      <button id="againBtn" class="btn ghost" type="button">משחק חדש</button>
+    </div>
+    <a id="shareBtn" class="btn wa" target="_blank" rel="noopener" href="#">אתגרו חברים בוואטסאפ</a>
+    <div class="cta">
+      <h3>למציאת בעל מקצוע או בית עסק</h3>
+      <a class="btn orange" href="https://avodaivrit.co.il" target="_blank" rel="noopener">פנה אלינו עכשיו</a>
+      <a class="phone" href="tel:+972556685953">או בטלפון: <span dir="ltr">055-6685953</span></a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <a href="https://avodaivrit.co.il" target="_blank" rel="noopener">מוקד עבודה עברית</a> · <a href="tel:+972556685953" dir="ltr">055-6685953</a>
+</footer>
+<template id="houseTpl"><svg class="house" viewBox="0 0 310 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g class="ghost" fill="none" stroke="#2e2b52" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="4 3">
+<rect x="36" y="140" width="128" height="10" rx="2"/><rect x="40" y="84" width="120" height="56"/><path d="M28 86 L100 38 L172 86 Z"/><rect x="130" y="46" width="13" height="26"/><path d="M100 38 V12"/>
+</g>
+<g class="st" data-s="8"><g fill="#f7f2ea" stroke="#b98a5c" stroke-width="1.2"><path d="M196 151 V131 l3 -4 l3 4 V151 Z"/><path d="M207 151 V131 l3 -4 l3 4 V151 Z"/><path d="M218 151 V131 l3 -4 l3 4 V151 Z"/><path d="M229 151 V131 l3 -4 l3 4 V151 Z"/><path d="M240 151 V131 l3 -4 l3 4 V151 Z"/><path d="M251 151 V131 l3 -4 l3 4 V151 Z"/><path d="M262 151 V131 l3 -4 l3 4 V151 Z"/><path d="M273 151 V131 l3 -4 l3 4 V151 Z"/><path d="M284 151 V131 l3 -4 l3 4 V151 Z"/><path d="M295 151 V131 l3 -4 l3 4 V151 Z"/></g><rect x="194" y="137" width="112" height="3" fill="#f7f2ea" stroke="#b98a5c" stroke-width="1"/></g>
+<g class="st" data-s="9"><path d="M262 151 V96 M262 112 L226 93 M262 104 L280 92" stroke="#7a5233" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M262 151 V96" stroke="#7a5233" stroke-width="10" stroke-linecap="round"/><g fill="#4a9d8e" stroke="#2e2b52" stroke-width="2"><circle cx="246" cy="78" r="20"/><circle cx="280" cy="76" r="19"/><circle cx="263" cy="58" r="23"/></g><g fill="#e8743b"><circle cx="250" cy="70" r="2.6"/><circle cx="272" cy="56" r="2.6"/><circle cx="283" cy="80" r="2.6"/></g></g>
+<g class="st" data-s="10"><g class="swing"><path d="M232 96 V131 M246 103 V131" stroke="#2e2b52" stroke-width="1.6"/><rect x="227" y="130" width="24" height="5" rx="1.5" fill="#e8743b" stroke="#2e2b52" stroke-width="1.4"/></g></g>
+<line x1="4" y1="151" x2="306" y2="151" stroke="#4a9d8e" stroke-width="3" stroke-linecap="round"/>
+<g class="st" data-s="6"><rect x="130" y="46" width="13" height="30" fill="#e8743b" stroke="#2e2b52" stroke-width="2"/><rect x="127" y="42" width="19" height="6" rx="1.5" fill="#2e2b52"/><g class="smoke" fill="#cfc6b8"><circle cx="138" cy="34" r="4"/><circle cx="145" cy="25" r="5"/><circle cx="154" cy="15" r="6"/></g></g>
+<g class="st" data-s="1"><rect x="36" y="140" width="128" height="10" rx="2" fill="#2e2b52"/></g>
+<g class="st" data-s="2" fill="#d9a878" stroke="#b98a5c" stroke-width="1"><rect x="40.75" y="126.75" width="28.5" height="12.5" rx="1.5"/><rect x="70.75" y="126.75" width="28.5" height="12.5" rx="1.5"/><rect x="100.75" y="126.75" width="28.5" height="12.5" rx="1.5"/><rect x="130.75" y="126.75" width="28.5" height="12.5" rx="1.5"/><rect x="40.75" y="112.75" width="13.5" height="12.5" rx="1.5"/><rect x="55.75" y="112.75" width="28.5" height="12.5" rx="1.5"/><rect x="85.75" y="112.75" width="28.5" height="12.5" rx="1.5"/><rect x="115.75" y="112.75" width="28.5" height="12.5" rx="1.5"/><rect x="145.75" y="112.75" width="13.5" height="12.5" rx="1.5"/><rect x="40.75" y="98.75" width="28.5" height="12.5" rx="1.5"/><rect x="70.75" y="98.75" width="28.5" height="12.5" rx="1.5"/><rect x="100.75" y="98.75" width="28.5" height="12.5" rx="1.5"/><rect x="130.75" y="98.75" width="28.5" height="12.5" rx="1.5"/><rect x="40.75" y="84.75" width="13.5" height="12.5" rx="1.5"/><rect x="55.75" y="84.75" width="28.5" height="12.5" rx="1.5"/><rect x="85.75" y="84.75" width="28.5" height="12.5" rx="1.5"/><rect x="115.75" y="84.75" width="28.5" height="12.5" rx="1.5"/><rect x="145.75" y="84.75" width="13.5" height="12.5" rx="1.5"/></g>
+<g class="st" data-s="3"><path d="M87 140 V112 a13 13 0 0 1 26 0 V140 Z" fill="#4a9d8e" stroke="#2e2b52" stroke-width="2"/><circle cx="107" cy="127" r="2" fill="#f7f2ea"/></g>
+<g class="st" data-s="4" stroke="#2e2b52" stroke-width="2"><rect x="51" y="97" width="24" height="22" rx="2" fill="#f7f2ea"/><path d="M63 97 V119 M51 108 H75" /><rect x="125" y="97" width="24" height="22" rx="2" fill="#f7f2ea"/><path d="M137 97 V119 M125 108 H149"/></g>
+<g class="st" data-s="5"><path d="M26 87 L100 37 L174 87 Z" fill="#e8743b" stroke="#2e2b52" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 70 H148 M76 54 H124" stroke="#c45f2c" stroke-width="2" /><circle cx="100" cy="66" r="7" fill="#f7f2ea" stroke="#2e2b52" stroke-width="2"/></g>
+<g class="st" data-s="7"><path d="M100 38 V8" stroke="#2e2b52" stroke-width="2.5" stroke-linecap="round"/><g class="flag"><rect x="101" y="8" width="30" height="20" fill="#fff" stroke="#2e2b52" stroke-width="1"/><rect x="101" y="10.5" width="30" height="2.6" fill="#2f5aa8"/><rect x="101" y="22.9" width="30" height="2.6" fill="#2f5aa8"/><path d="M116 13.6 l3.4 5.9 h-6.8 Z M116 21.6 l-3.4 -5.9 h6.8 Z" fill="none" stroke="#2f5aa8" stroke-width="1"/></g></g>
+<g class="st" data-s="8"><g fill="none" stroke="#3f8a4f" stroke-width="1.6" stroke-linecap="round"><path d="M8 151 q2 -7 4 0 q2 -6 4 0"/><path d="M22 151 q2 -7 4 0 q2 -6 4 0"/><path d="M36 151 q2 -7 4 0 q2 -6 4 0"/><path d="M50 151 q2 -7 4 0 q2 -6 4 0"/><path d="M64 151 q2 -7 4 0 q2 -6 4 0"/><path d="M78 151 q2 -7 4 0 q2 -6 4 0"/><path d="M92 151 q2 -7 4 0 q2 -6 4 0"/><path d="M106 151 q2 -7 4 0 q2 -6 4 0"/><path d="M120 151 q2 -7 4 0 q2 -6 4 0"/><path d="M134 151 q2 -7 4 0 q2 -6 4 0"/><path d="M148 151 q2 -7 4 0 q2 -6 4 0"/><path d="M162 151 q2 -7 4 0 q2 -6 4 0"/><path d="M176 151 q2 -7 4 0 q2 -6 4 0"/><path d="M190 151 q2 -7 4 0 q2 -6 4 0"/><path d="M204 151 q2 -7 4 0 q2 -6 4 0"/><path d="M218 151 q2 -7 4 0 q2 -6 4 0"/><path d="M232 151 q2 -7 4 0 q2 -6 4 0"/><path d="M246 151 q2 -7 4 0 q2 -6 4 0"/><path d="M260 151 q2 -7 4 0 q2 -6 4 0"/><path d="M274 151 q2 -7 4 0 q2 -6 4 0"/><path d="M288 151 q2 -7 4 0 q2 -6 4 0"/></g><path d="M30 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="30" cy="139" r="4" fill="#e8743b" stroke="#2e2b52" stroke-width="1"/><circle cx="30" cy="139" r="1.4" fill="#fff6d8"/><path d="M44 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="44" cy="139" r="4" fill="#f2c14e" stroke="#2e2b52" stroke-width="1"/><circle cx="44" cy="139" r="1.4" fill="#fff6d8"/><path d="M164 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="164" cy="139" r="4" fill="#d64541" stroke="#2e2b52" stroke-width="1"/><circle cx="164" cy="139" r="1.4" fill="#fff6d8"/><path d="M178 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="178" cy="139" r="4" fill="#e8743b" stroke="#2e2b52" stroke-width="1"/><circle cx="178" cy="139" r="1.4" fill="#fff6d8"/><path d="M206 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="206" cy="139" r="4" fill="#f2c14e" stroke="#2e2b52" stroke-width="1"/><circle cx="206" cy="139" r="1.4" fill="#fff6d8"/><path d="M222 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="222" cy="139" r="4" fill="#d64541" stroke="#2e2b52" stroke-width="1"/><circle cx="222" cy="139" r="1.4" fill="#fff6d8"/><path d="M284 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="284" cy="139" r="4" fill="#e8743b" stroke="#2e2b52" stroke-width="1"/><circle cx="284" cy="139" r="1.4" fill="#fff6d8"/><path d="M296 151 V141" stroke="#3f8a4f" stroke-width="1.6"/><circle cx="296" cy="139" r="4" fill="#f2c14e" stroke="#2e2b52" stroke-width="1"/><circle cx="296" cy="139" r="1.4" fill="#fff6d8"/></g>
+</svg></template>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/track.js" data-game="quiz"></script>
+</body>
+</html>
