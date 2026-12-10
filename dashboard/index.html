@@ -157,7 +157,7 @@ td .pct .b span{display:block;height:100%;border-radius:4px}
   <div class="grid2">
     <div class="card">
       <h2>מסלול השחקנים</h2>
-      <p class="sub">מכמה נכנסו ועד כמה שיתפו או פנו למוקד</p>
+      <p class="sub">מכמה נכנסו ועד כמה שיתפו או לחצו על ההגרלה</p>
       <div class="hbars funnel" id="funnel"></div>
     </div>
     <div class="card">
@@ -288,7 +288,8 @@ function renderKpis(){
     ["סיימו סבב", fmt(s.finishes), s.finishRate == null ? "—" : s.finishRate + "% מהסבבים שהתחילו"],
     ["ציון ממוצע", s.avgScorePct == null ? "—" : Math.round(s.avgScorePct) + "%", s.correctPct == null ? "" : "תשובות נכונות: " + s.correctPct + "%"],
     ["שיתופים בוואטסאפ", fmt(s.shares), "לחיצות על \"אתגרו חברים\""],
-    ["פניות למוקד", fmt(s.cta), fmt(s.ctaPhone) + " טלפון · " + fmt(s.ctaSite) + " אתר"]
+    ["נרשמו להגרלה", fmt(s.ctaLottery || 0), "לחיצות על כפתור ההגרלה"],
+    ["פניות למוקד", fmt(s.ctaPhone + s.ctaSite), fmt(s.ctaPhone) + " טלפון · " + fmt(s.ctaSite) + " אתר"]
   ];
   if (state.game === "builders" && s.avgPoints) items.splice(5, 0, ["ממוצע נקודות", fmt(s.avgPoints), "לסבב שהסתיים"]);
   items.forEach(function(it){ box.appendChild(el("div", { "class": "kpi" }, '<div class="k">' + esc(it[0]) + '</div><div class="v">' + esc(it[1]) + '</div><div class="s">' + esc(it[2]) + "</div>")); });
@@ -359,7 +360,7 @@ function renderFunnel(){
   var s = G();
   var rows = [
     ["נכנסו", s.visits], ["התחילו סבב", s.starts], ["סיימו סבב", s.finishes],
-    ["שיתפו בוואטסאפ", s.shares], ["פנו למוקד", s.cta]
+    ["שיתפו בוואטסאפ", s.shares], ["לחצו על ההגרלה", s.ctaLottery || 0]
   ].map(function(r, i){ return [r[0], r[1], null, fmt(r[1]) + (i && s.visits ? '<span class="small"> · ' + Math.round(r[1] / s.visits * 100) + "%</span>" : "")]; });
   hbars($("funnel"), rows, 0);
 }

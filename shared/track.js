@@ -46,7 +46,7 @@
     var body = JSON.stringify(d);
     // credentials:"omit" so visitors signed in to several Google accounts are not redirected away
     try {
-      fetch(ENDPOINT, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body });
+      fetch(ENDPOINT, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }).catch(function () {});
       return;
     } catch (e) {}
     try { if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "text/plain;charset=utf-8" })); } catch (e) {}
@@ -77,7 +77,8 @@
     else if (t.id === "shareBtn") send("share");
     else if (t.tagName === "A") {
       var h = t.getAttribute("href") || "";
-      if (/^tel:/.test(h)) send("cta", { what: "טלפון" });
+      if (/wa\.me\/972535464544/.test(h)) send("cta", { what: "הגרלה" });
+      else if (/^tel:/.test(h)) send("cta", { what: "טלפון" });
       else if (/avodaivrit\.co\.il/.test(h)) send("cta", { what: "אתר המוקד" });
     }
   }, true);
